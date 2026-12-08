@@ -1,0 +1,619 @@
+/* De W van Winnie / J.J. Kisters — statische auteursite */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif Pro";
+  src: url("../fonts/source-serif-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif Pro";
+  src: url("../fonts/source-serif-italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif Pro";
+  src: url("../fonts/source-serif-semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --papier: #f7f1e6;
+  --papier-diep: #efe4cf;
+  --kaart: #fffaf3;
+  --inkt: #2a2118;
+  --inkt-zacht: #5a4b3c;
+  --lijn: #e0d4bf;
+  --groen: #3f5a32;
+  --groen-hover: #2e4524;
+  --oranje: #c25514;
+  --lucht: #e8eef0;
+  --schaduw: 0 16px 40px rgba(42, 33, 24, 0.14);
+  --radius: 1rem;
+  --maat: 70rem;
+  --tekstmaat: 38rem;
+  --kop: "Fraunces", "Palatino Linotype", Palatino, Georgia, serif;
+  --tekst: "Source Serif Pro", Georgia, "Iowan Old Style", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--inkt);
+  font-family: var(--tekst);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--groen);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--oranje);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--oranje);
+  outline-offset: 3px;
+}
+
+.sprong {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  background: var(--kaart);
+  color: var(--inkt);
+  padding: 0.4rem 0.8rem;
+  z-index: 20;
+}
+
+.sprong:focus {
+  top: 0.75rem;
+}
+
+.blad {
+  width: min(calc(100% - 2rem), var(--maat));
+  margin-inline: auto;
+}
+
+/* Kop */
+.sitekop {
+  border-bottom: 1px solid var(--lijn);
+  background: color-mix(in srgb, var(--papier) 80%, white);
+}
+
+.sitekop-binnen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 0;
+}
+
+.logo {
+  font-family: var(--kop);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--inkt);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.logo:hover {
+  color: var(--groen);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.menu a {
+  color: var(--inkt-zacht);
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+  color: var(--inkt);
+  text-decoration: underline;
+}
+
+/* Broodkruimel */
+.kruimel {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--inkt-zacht);
+}
+
+.kruimel li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.4rem;
+  color: var(--lijn);
+}
+
+.kruimel a {
+  color: inherit;
+}
+
+/* Hero boek */
+.boek-hero {
+  display: grid;
+  gap: 1.75rem;
+  margin: 1.5rem 0 3rem;
+}
+
+.omslag {
+  margin: 0 auto;
+  max-width: 22rem;
+}
+
+.omslag img {
+  width: 100%;
+  border-radius: 2px;
+  box-shadow: var(--schaduw), 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+  background: var(--papier-diep);
+}
+
+.kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--inkt-zacht);
+}
+
+.boek-hero h1 {
+  margin: 0;
+  font-family: var(--kop);
+  font-weight: 600;
+  font-size: clamp(2rem, 6vw, 3.15rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.w {
+  color: var(--oranje);
+}
+
+.ondertitel {
+  margin: 0.4rem 0 0;
+  font-family: var(--kop);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+  color: var(--inkt-zacht);
+}
+
+.door {
+  margin: 0.85rem 0 1.4rem;
+  font-size: 1.15rem;
+}
+
+.door a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--lijn);
+}
+
+.door a:hover {
+  color: var(--groen);
+  border-color: currentColor;
+}
+
+/* Koopknoppen: bewuste plaatshouders, geen dode links */
+.koop {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.knop {
+  display: block;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.6rem;
+  border: 1px dashed #c8b9a0;
+  background: #f3eadb;
+  color: var(--inkt-zacht);
+}
+
+.knop-winkel {
+  display: block;
+  font-family: var(--kop);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--inkt);
+}
+
+.plaatshouder {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.koop-uitleg {
+  margin: 0 0 0.4rem;
+  font-size: 0.98rem;
+  color: var(--inkt-zacht);
+}
+
+/* Gegevens */
+.feiten {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1.25rem;
+  margin: 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--lijn);
+  font-size: 1rem;
+}
+
+.feiten dt {
+  font-weight: 600;
+  color: var(--inkt);
+}
+
+.feiten dd {
+  margin: 0;
+  color: var(--inkt-zacht);
+}
+
+/* Tekstsecties: leesbreedte, links uitgelijnd met de rest van de pagina */
+.sectie {
+  margin: 0 0 3rem;
+  max-width: var(--tekstmaat);
+}
+
+.sectie-breed {
+  max-width: none;
+  width: min(100%, var(--maat));
+  margin-inline: auto;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-family: var(--kop);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.flap p {
+  margin: 0 0 1rem;
+}
+
+.flap p:last-child {
+  margin-bottom: 0;
+}
+
+/* Prenten */
+.prenten-inleiding {
+  margin: 0 0 1.25rem;
+  color: var(--inkt-zacht);
+}
+
+.prenten-lijst {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prenten-lijst figure {
+  margin: 0;
+  background: var(--kaart);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(42, 33, 24, 0.08);
+}
+
+.prenten-lijst a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.prenten-lijst img {
+  width: 100%;
+  background: var(--papier-diep);
+}
+
+.prenten-lijst figcaption {
+  padding: 0.7rem 0.9rem 0.85rem;
+  font-size: 0.95rem;
+  color: var(--inkt-zacht);
+}
+
+/* Auteur / contact */
+.auteur p,
+.contact p {
+  margin: 0 0 0.9rem;
+}
+
+.contact-adres {
+  padding: 1rem 1.1rem;
+  background: var(--kaart);
+  border: 1px dashed #c8b9a0;
+  border-radius: 0.6rem;
+}
+
+.contact-adres strong {
+  display: block;
+  font-family: var(--kop);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+/* Startpagina */
+.start-hero {
+  padding: 2.25rem 0 1rem;
+  max-width: 36rem;
+}
+
+.start-hero h1 {
+  margin: 0 0 0.6rem;
+  font-family: var(--kop);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 6vw, 3.3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.start-hero p {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--inkt-zacht);
+}
+
+.boeken-rooster {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0 0 3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.boekkaart,
+.boekkaart-wacht {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.9rem;
+  background: var(--kaart);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(42, 33, 24, 0.07);
+  border: 1px solid var(--lijn);
+}
+
+.boekkaart a.kaart-link {
+  display: grid;
+  gap: 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.kaart-omslag {
+  margin: 0 auto;
+  max-width: 16rem;
+}
+
+.kaart-omslag img {
+  width: 100%;
+  border-radius: 2px;
+  box-shadow: 0 10px 24px rgba(42, 33, 24, 0.16);
+}
+
+.kaart-tekst h2 {
+  margin: 0 0 0.3rem;
+}
+
+.kaart-tekst .ondertitel-klein {
+  margin: 0 0 0.7rem;
+  font-family: var(--kop);
+  font-weight: 500;
+  color: var(--inkt-zacht);
+}
+
+.kaart-tekst p {
+  margin: 0 0 0.8rem;
+}
+
+.kaart-cta {
+  font-weight: 600;
+  color: var(--groen);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.boekkaart a.kaart-link:hover .kaart-cta,
+.boekkaart a.kaart-link:hover h2 {
+  color: var(--oranje);
+}
+
+.boekkaart-wacht {
+  color: var(--inkt-zacht);
+}
+
+.boekkaart-wacht .kaart-leeg {
+  aspect-ratio: 1;
+  max-width: 16rem;
+  margin: 0 auto;
+  width: 100%;
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, var(--lucht), var(--papier-diep));
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
+  font-family: var(--kop);
+  font-style: italic;
+  font-size: 1.05rem;
+  border: 1px dashed #c8b9a0;
+}
+
+/* Voettekst */
+.sitevoet {
+  border-top: 1px solid var(--lijn);
+  margin-top: 2rem;
+  padding: 1.4rem 0 2.2rem;
+  font-size: 0.95rem;
+  color: var(--inkt-zacht);
+}
+
+.sitevoet p {
+  margin: 0 0 0.35rem;
+}
+
+/* Lightbox */
+.lightbox {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(96vw, 72rem);
+}
+
+.lightbox::backdrop {
+  background: rgba(26, 20, 14, 0.82);
+}
+
+.lightbox img {
+  max-width: 96vw;
+  max-height: 88vh;
+  margin: 0 auto;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.lightbox-sluit {
+  display: block;
+  margin: 0.75rem auto 0;
+  background: transparent;
+  border: 0;
+  color: #f7f1e6;
+  font-family: var(--tekst);
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+/* 404 */
+.fout {
+  padding: 3rem 0 4rem;
+  max-width: 32rem;
+}
+
+/* Desktop */
+@media (min-width: 48rem) {
+  .blad {
+    width: min(calc(100% - 3.5rem), var(--maat));
+  }
+
+  .boek-hero {
+    grid-template-columns: minmax(16rem, 24.5rem) 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-top: 2rem;
+  }
+
+  .omslag {
+    margin: 0;
+    max-width: none;
+    position: sticky;
+    top: 1.25rem;
+  }
+
+  .boeken-rooster {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    max-width: 52rem;
+  }
+
+  .boekkaart a.kaart-link,
+  .boekkaart-wacht {
+    grid-template-columns: 14.5rem 1fr;
+    align-items: center;
+    gap: 1.6rem;
+    padding: 1.2rem 1.4rem;
+  }
+
+  .kaart-omslag,
+  .boekkaart-wacht .kaart-leeg {
+    max-width: none;
+    width: 100%;
+  }
+
+  .prenten-lijst {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 70rem) {
+  .prenten-lijst {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

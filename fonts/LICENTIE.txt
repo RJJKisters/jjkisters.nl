@@ -1,0 +1,6 @@
+De lettertypen in deze map zijn vrij te gebruiken onder de SIL Open Font License 1.1:
+
+- Fraunces, van Undercase Type (Google Fonts)
+- Source Serif Pro, van Adobe
+
+De bestanden zijn ingeperkt tot de tekens die deze site nodig heeft.
