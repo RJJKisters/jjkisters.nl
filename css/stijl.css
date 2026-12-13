@@ -254,7 +254,7 @@ button:focus-visible {
   border-color: currentColor;
 }
 
-/* Koopknoppen: bewuste plaatshouders, geen dode links */
+/* Koopknoppen */
 .koop {
   display: grid;
   gap: 0.75rem;
@@ -290,6 +290,34 @@ button:focus-visible {
   margin: 0 0 0.4rem;
   font-size: 0.98rem;
   color: var(--inkt-zacht);
+}
+
+a.knop-koop {
+  border: 1px solid var(--groen);
+  background: var(--groen);
+  color: var(--kaart);
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+a.knop-koop .knop-winkel {
+  color: inherit;
+}
+
+a.knop-koop:hover {
+  background: var(--groen-hover);
+  border-color: var(--groen-hover);
+  color: var(--kaart);
+}
+
+.knop-prijs {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
+}
+
+.kaart-koop {
+  text-align: center;
 }
 
 /* Gegevens */
