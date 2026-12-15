@@ -320,6 +320,18 @@ a.knop-koop:hover {
   text-align: center;
 }
 
+/* Label "Binnenkort verkrijgbaar" (geen knop) */
+p.knop-binnenkort {
+  border-style: solid;
+  border-color: var(--lijn);
+  text-align: center;
+}
+
+p.knop-binnenkort .knop-winkel {
+  color: var(--inkt-zacht);
+  letter-spacing: 0.02em;
+}
+
 /* Gegevens */
 .feiten {
   display: grid;
